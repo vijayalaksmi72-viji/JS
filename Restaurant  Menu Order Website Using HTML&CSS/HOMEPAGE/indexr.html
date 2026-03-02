@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Foodie Zone - Home</title>
+     <link rel="stylesheet" href="styler.css">
+</head>
+<body>
+
+<header>
+    <img src="imagelog.png" class="logo">   
+    <h1>Foodie Zone</h1>
+</header>
+
+<nav>
+    <a href="indexr.html">Home</a>
+    <a href="menur.html">Menu</a>
+    <a href="oderr.html">Order</a>
+</nav>
+
+<section class="home-section">
+    <h2>Welcome to Foodie Zone</h2>
+    <p>The best place to taste delicious dishes! Enjoy your meal with love ❤️</p>
+    <img src="image67.jpg" class="home-img">
+</section>
+<script>
+    
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            alert(" Welcome to Foodie Zone! Enjoy the best dishes in town! ");
+        }, 500);
+    });
+
+    
+    const menuBtn = document.getElementById('menuBtn');
+    menuBtn.addEventListener('click', () => {
+        window.location.href = 'menur.html';
+    });
+
+    
+    const homeImage = document.getElementById('homeImage');
+    homeImage.addEventListener('mouseover', () => {
+        homeImage.style.transform = 'scale(1.05)';
+        homeImage.style.transition = '0.5s';
+    });
+    homeImage.addEventListener('mouseout', () => {
+        homeImage.style.transform = 'scale(1)';
+    });
+
+    
+    const countdownEl = document.getElementById('countdown');
+
+    
+    let timeLeft = 5 * 60; 
+
+    const countdown = setInterval(() => {
+        let minutes = Math.floor(timeLeft / 60);
+        let seconds = timeLeft % 60;
+        countdownEl.textContent = ` Special Offer ends in ${minutes}:${seconds < 10 ? '0'+seconds : seconds} `;
+        timeLeft--;
+
+        if (timeLeft < 0) {
+            clearInterval(countdown);
+            countdownEl.textContent = " Special Offer Ended!";
+        }
+    }, 1000);
+</script>
+</body>
+</html>

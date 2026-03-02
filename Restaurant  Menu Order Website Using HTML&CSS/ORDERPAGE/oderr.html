@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Successful</title>
+    <link rel="stylesheet" href="styler.css">
+</head>
+<body>
+
+<header>
+    <img src="imagelog.png" class="logo">   
+    <h1>Foodie Zone</h1>
+</header>
+
+<nav>
+    <a href="indexr.html">Home</a>
+    <a href="menur.html">Menu</a>
+</nav>
+
+<section class="order-final">
+    <h2>🎉 Order Confirmed! 🎉</h2>
+    <p>Thank you for ordering from <b>Foodie Zone</b> 🍽️</p>
+    <p>Your delicious food is being prepared fresh!</p>
+    <p class="wait-msg">⏳ Please wait 5 minutes… Your food will be ready!</p>
+ <img src="image67.jpg" alt="Restaurant Image" class="rest-img">
+    <a href="indexr.html" class="home-btn">Back to Restaurant</a>
+</section>
+<script>
+   
+    window.addEventListener('load', () => {
+        alert("🎉 Your order has been confirmed! Thank you for choosing Foodie Zone ");
+    });
+
+    
+    const waitMsg = document.querySelector('.wait-msg');
+    let timeLeft = 5 * 60; // 5 minutes in seconds
+
+    const countdown = setInterval(() => {
+        let minutes = Math.floor(timeLeft / 60);
+        let seconds = timeLeft % 60;
+        waitMsg.textContent = `⏳ Please wait ${minutes}:${seconds < 10 ? '0'+seconds : seconds}… Your food will be ready!`;
+        timeLeft--;
+
+        if (timeLeft < 0) {
+            clearInterval(countdown);
+            waitMsg.textContent = " Your food is ready! Enjoy your meal ";
+        }
+    }, 1000);
+
+    
+    const restImg = document.querySelector('.rest-img');
+    restImg.addEventListener('mouseover', () => {
+        restImg.style.transform = 'scale(1.05)';
+        restImg.style.transition = '0.5s';
+    });
+    restImg.addEventListener('mouseout', () => {
+        restImg.style.transform = 'scale(1)';
+    });
+</script>
+</body>
+</html>
